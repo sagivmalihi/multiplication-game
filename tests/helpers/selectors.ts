@@ -10,6 +10,7 @@ export const selectors = {
     victory: '#victory-screen',
     retry: '#retry-screen',
     complete: '#complete-screen',
+    arcade: '#arcade-screen',
   },
 
   // Buttons
@@ -23,6 +24,23 @@ export const selectors = {
     submitAnswer: '#submit-answer-btn',
     musicToggle: '#music-toggle',
     sfxToggle: '#sfx-toggle',
+    wolfRun: '#wolf-run-btn',
+    wolfDefense: '#wolf-defense-btn',
+    arcadeBack: '#arcade-back-btn',
+    arcadeRestart: '#arcade-restart-btn',
+    arcadeQuit: '#arcade-quit-btn',
+  },
+
+  // Arcade elements
+  arcade: {
+    canvasHost: '#arcade-canvas-host',
+    canvas: '#arcade-canvas-host canvas',
+    question: '#arcade-question',
+    overlay: '#arcade-overlay',
+    hudLeft: '#arcade-hud-left',
+    hudRight: '#arcade-hud-right',
+    defenseInput: '#defense-input',
+    numpad: '.arcade-numpad',
   },
 
   // Battle elements
@@ -55,4 +73,6 @@ export const selectors = {
 // localStorage keys
 export const storageKeys = {
   save: 'arielle_multiplication_save',
+  arcadeScores: 'arielle_arcade_scores',
+  factMastery: 'arielle_fact_mastery',
 } as const;

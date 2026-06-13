@@ -254,3 +254,39 @@ Grand majestic fantasy palace music. Royal fanfare mixed with mysterious atmosph
 ```
 Epic climactic boss battle fantasy music. Dramatic but hopeful. Final confrontation with redemption theme. Orchestral with rising crescendo, emotional strings. Not scary, triumphant undertone. For 7 year old child. Seamless loop.
 ```
+
+---
+
+## Arcade Mode Audio — Wolf Run / Wolf Pack Defense
+
+**Generated**: June 2026 via `generate_audio.py` (ElevenLabs)
+
+### music/wolf-run-bgm.mp3 (90s)
+```
+Fast energetic adventurous chase music for a children's endless runner game. Driving galloping percussion around 150 BPM, heroic playful melody, orchestral with light chiptune accents. Exciting but not scary, for a 7 year old. Constant forward momentum, no slow sections. Seamless loop.
+```
+
+### music/wolf-defense-bgm.mp3 (90s)
+```
+Tense but fun wave-defense battle music for a children's fantasy game. Marching drums, determined heroic strings, playful urgency around 140 BPM. Builds intensity between calm and action but stays child-friendly and not scary, triumphant undertone. Seamless loop.
+```
+
+### sfx/wolf-howl.mp3 (3s)
+```
+Single majestic wolf howl, melodic and noble with slight echo, friendly not scary, child-friendly fantasy game sound
+```
+
+### sfx/wolf-pounce.mp3 (1s)
+```
+Quick energetic whoosh with a soft landing thump, cartoon animal pounce sound effect, playful, child-friendly
+```
+
+### sfx/gate-chime.mp3 (1.5s)
+```
+Bright magical chime sweep, ascending sparkle arpeggio, passing through a glowing portal, rewarding fantasy game sound
+```
+
+### sfx/stumble.mp3 (1.2s)
+```
+Soft comedic cartoon stumble, gentle boing and tumble with a light thud, not harsh, encouraging children's game sound
+```

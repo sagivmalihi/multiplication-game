@@ -8,8 +8,10 @@ A magical web-based multiplication practice game featuring Arielle (אריאל),
 
 - 10 chapters of fantasy adventure story (Hebrew)
 - 3 minigame types: Timed Selection, Fill in the Blank, Match Pairs
+- **2 arcade modes (Phaser 3)**: 🐺 Wolf Run — an endless runner where you steer Arielle's wolf through answer gates and grow your pack — and 🛡️ Wolf Pack Defense — type answers so your wolves pounce the approaching monsters
+- **Adaptive difficulty**: a fact-mastery engine tracks speed and accuracy per multiplication fact and serves the ones that need practice; mastered facts retire automatically
 - Combat system with speed-based damage multipliers
-- AI-generated anime-style characters, monsters, and backgrounds
+- AI-generated anime-style characters, monsters, and backgrounds (sprite animations generated with Veo video-to-spritesheet pipeline)
 - Chapter-specific background music (procedural + external audio)
 - Save/Load system via localStorage
 - RTL Hebrew interface optimized for children

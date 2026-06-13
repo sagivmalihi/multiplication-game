@@ -445,3 +445,50 @@ Fantasy game battle arena in a royal throne room with chaotic magic. Crystal pil
 ```
 Fantasy game chapter complete celebration background. Crystal palace at golden hour with magical sparkles, confetti, and ten glowing crystals orbiting the palace in a rainbow spiral. Each crystal a different color (green, purple, blue, pink, rainbow, gold, white, violet, silver, pure gold). Triumphant joyful atmosphere with fireworks. Anime style. Wide aspect ratio. No characters.
 ```
+
+---
+
+## Arcade Mode Sprites — Wolf Run / Wolf Pack Defense
+
+**Generated**: June 2026
+**Image model**: gemini-3-pro-image-preview (Nano Banana Pro), via `generate_image.py --aspect 1:1 --size 2K`
+**Video model**: veo-3.1-fast-generate-preview, via `generate_video.py` (image-to-video, 4s, 720p)
+**Pipeline**: master still → Veo image-to-video ("run in place") → `make_spritesheet.py video` (ffmpeg frame extraction → rembg → despill → union-bbox crop → horizontal strip + JSON sidecar)
+
+### wolf-master-raw.png (master still for all wolf animation)
+
+```
+Full body side profile of a majestic but friendly white and silver wolf, anime style for a children's fantasy game. Standing alert facing right, all four legs clearly visible, fluffy white fur with soft silver shading, big kind amber eyes, gentle confident expression, bushy tail. Clean bold outlines, soft cel shading, Pokemon-like loyal companion design. Child-friendly. Entire wolf in frame with margin, flat solid green background, no ground shadow.
+```
+
+### wolf-arielle-master-raw.png (rider master; refs: wolf-master-raw.png + arielle-happy.png)
+
+```
+The exact same white and silver wolf from the first reference image, now with the blue-haired girl from the second reference image riding on its back. The girl sits confidently on the wolf's back, leaning slightly forward holding its neck fur, joyful smile, same blue gradient hair and blue fur-collared jacket as in the reference. Full bodies visible in side profile facing right, all four wolf legs visible. Same anime style, clean bold outlines, soft cel shading, child-friendly. Flat solid green background, no ground shadow.
+```
+
+### Veo clips (shared negative prompt for all four)
+
+Negative: `camera motion, zoom, pan, background scenery, trees, ground texture, shadows, motion blur, scene cuts, extra characters, text`
+
+**wolf-run.mp4** → `sprites/wolf-run.png` (8 frames, `--window 0.5 0.5`):
+```
+The wolf runs in place with a smooth energetic gallop, as if on an invisible treadmill, staying perfectly centered in the frame the whole time. True side view, facing right. Locked static camera. Plain flat solid green background, even studio lighting, no shadows, nothing else in frame. Seamless looping run cycle at constant speed, appearance stays identical in every frame.
+```
+
+**wolf-arielle-run.mp4** → `sprites/wolf-arielle-run.png` (8 frames, `--window 2.6 0.1` — early clip had frame-edge clipping):
+```
+The wolf runs in place with a smooth energetic gallop, as if on an invisible treadmill, staying perfectly centered in the frame. The blue-haired girl rides on its back, leaning forward holding its neck fur, hair streaming behind her. True side view, facing right. Locked static camera. Plain flat solid green background, even lighting, no shadows. Seamless looping run cycle, constant speed, both characters stay identical in every frame.
+```
+
+**wolf-pounce.mp4** → `sprites/wolf-pounce.png` (6 frames, `--crop perframe`):
+```
+The wolf performs one playful pounce in place: it crouches low gathering energy, springs upward and slightly forward in a graceful arc with front paws extended, then lands softly and returns to standing in the same spot. True side view, facing right. Locked static camera. Plain flat solid green background, even lighting, no shadows. One single clear pounce motion.
+```
+
+**wolf-idle.mp4** → `sprites/wolf-sit-idle.png` (4 frames, `--window 2.2 0.4` — wolf sits down during the clip; the seated loop is at the end):
+```
+The wolf sits calmly on its haunches, breathing gently, tail swaying slowly, ears twitching once, blinking occasionally. Relaxed and content. True side view, facing right. Locked static camera. Plain flat solid green background, even lighting, no shadows. Subtle gentle motion only.
+```
+
+**Lessons**: Veo ignores "run in place" ~half the time (character traverses/exits frame) — inspect a contact sheet (`ffmpeg -vf fps=6,scale=200:-1` + `tile`) and pick a clean `--window`. `--center-x` compensates residual drift. `seed`/`generate_audio` params are rejected on the Gemini API surface (Vertex-only).

@@ -2,9 +2,9 @@
 
 ## Project Status
 
-**Current State**: All 10 Chapters Complete! (AI-generated assets)
+**Current State**: All 10 Chapters Complete + 2 Arcade Modes (Wolf Run, Wolf Pack Defense)
 **Live URL**: https://sagivmalihi.github.io/multiplication-game/
-**Last Updated**: January 2025
+**Last Updated**: June 2026
 
 ### What's Implemented
 - [x] Chapter 1: האחו האזמרגדי (The Emerald Meadow) - 10 encounters
@@ -31,9 +31,26 @@
 - [x] Final chapter extended timers (15s/20s/60s) for harder tables 1-12
 - [x] Game completion celebration with special victory message
 
+- [x] **Arcade mode: Wolf Run (ריצת הזאבים)** - Phaser 3 endless runner; steer Arielle's wolf into the gate with the correct answer, grow the wolf pack, biomes cycle through all 10 chapter backgrounds
+- [x] **Arcade mode: Wolf Pack Defense (הגנת הלהקה)** - horde typing game; type answers so wolves pounce the monsters (reuses all 31 monster sprites), waves + combo + wolf storm
+- [x] **FactMastery adaptive engine** - per-fact stats (latency EMA, streak, error rate) with weighted sampling toward weak/slow/unseen facts; mastered facts (~3 fast correct) nearly stop appearing. Used by both arcade modes.
+- [x] AI sprite pipeline: Veo 3.1 image-to-video → `make_spritesheet.py` (ffmpeg + rembg) → animated wolf spritesheets
+
 ### What's Remaining (Future Enhancements)
-- [ ] Statistics tracking (mastery of each multiplication fact)
+- [ ] Statistics screen (visualize FactMastery data for parents)
 - [ ] Free play mode with random encounters
+- [ ] Wire FactMastery into the story-mode RiddleGenerator
+
+### Arcade Architecture (added June 2026)
+
+- `vendor/phaser.min.js` — Phaser 3.80.1, vendored (works offline/file://). See `vendor/README.md` for hard constraints.
+- `arcade/fact-mastery.js` — adaptive fact engine (`localStorage['arielle_fact_mastery']`), no Phaser dependency
+- `arcade/arcade-core.js` — lifecycle, file://-safe texture loader (NEVER `scene.load.*`), HUD/overlays (all Hebrew in DOM, canvas only renders digits), `ArcadeScores` (`localStorage['arielle_arcade_scores']`), `window.__arcadeTest` hooks
+- `arcade/wolf-run.js` / `arcade/wolf-defense.js` — the two Phaser scenes
+- Lazy-loaded by `ArcadeBoot` in index.html on first arcade button click; story game untouched
+- **Gotchas**: WebGL refuses file:// images (Canvas renderer forced on file://); Phaser KeyboardPlugin double-emits keydown (use raw window listeners); max 2 4K biome textures resident
+- Sprite regeneration: `generate_video.py` (Veo) → `make_spritesheet.py` → frame counts must stay 8/8/6/4 (sizes are computed at load). Preview with `tools/sprite-preview.html`.
+- Tests: `tests/e2e/{arcade-nav,fact-mastery,wolf-run,wolf-defense}.spec.ts`
 
 ---
 

@@ -6,3 +6,11 @@ output.png
 node_modules/
 playwright-report/
 test-results/
+
+# Asset pipeline intermediates (not shipped; regenerable)
+# AI source stills before background removal:
+*-raw.png
+# Veo clips consumed by make_spritesheet.py:
+assets/video/
+# dev-only spritesheet QA previews:
+assets/images/sprites/*-preview.gif

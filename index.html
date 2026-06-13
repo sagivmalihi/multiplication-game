@@ -1024,6 +1024,10 @@
         <div id="continue-container" style="margin-top: 20px; display: none;">
           <button class="btn-crystal" id="continue-btn">המשיכי משחק</button>
         </div>
+        <div id="arcade-select" style="margin-top: 28px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-crystal" id="wolf-run-btn">🐺 ריצת הזאבים</button>
+          <button class="btn-crystal" id="wolf-defense-btn">🛡️ הגנת הלהקה</button>
+        </div>
       </div>
     </div>
 
@@ -1125,6 +1129,9 @@
         <button class="btn-crystal btn-crystal-gold" id="play-again-btn">שחקי שוב</button>
       </div>
     </div>
+
+    <!-- Arcade Screen (content built by arcade/arcade-core.js) -->
+    <div id="arcade-screen" class="screen"></div>
   </div>
   <script>
     // ============================================
@@ -2081,7 +2088,7 @@
     // SCREEN MANAGER
     // ============================================
     const ScreenManager = {
-      screens: ['title', 'story', 'battle', 'victory', 'retry', 'complete'],
+      screens: ['title', 'story', 'battle', 'victory', 'retry', 'complete', 'arcade'],
 
       show(screenId) {
         this.screens.forEach(s => {
@@ -2722,6 +2729,44 @@
     window.SaveManager = SaveManager;
     window.GameFlow = GameFlow;
     window.Events = Events;
+    window.AudioManager = AudioManager;
+    window.ScreenManager = ScreenManager;
+
+    // ============================================
+    // ARCADE MODES BOOTSTRAP (lazy loader)
+    // Game code lives in arcade/*.js — loaded on first use
+    // ============================================
+    const ArcadeBoot = {
+      loaded: false,
+      loading: null,
+      load() {
+        if (this.loaded) return Promise.resolve();
+        if (this.loading) return this.loading;
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'arcade/arcade.css';
+        document.head.appendChild(css);
+        const files = ['vendor/phaser.min.js', 'arcade/fact-mastery.js',
+                       'arcade/arcade-core.js', 'arcade/wolf-run.js', 'arcade/wolf-defense.js'];
+        this.loading = files.reduce((p, src) => p.then(() => new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error('Failed to load ' + src));
+          document.body.appendChild(s);
+        })), Promise.resolve()).then(() => { this.loaded = true; });
+        return this.loading;
+      },
+      start(mode) {
+        AudioManager.playButtonClick();
+        this.load().then(() => window.Arcade.start(mode))
+          .catch(e => console.error('Arcade load failed:', e));
+      }
+    };
+    document.getElementById('wolf-run-btn').onclick = () => ArcadeBoot.start('wolfRun');
+    document.getElementById('wolf-defense-btn').onclick = () => ArcadeBoot.start('wolfDefense');
+    window.ArcadeBoot = ArcadeBoot;
 
     // ============================================
     // INITIALIZE GAME
