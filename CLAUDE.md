@@ -3,7 +3,7 @@
 ## Project Status
 
 **Current State**: All 10 Chapters Complete + 2 Arcade Modes (Wolf Run, Wolf Pack Defense)
-**Live URL**: https://sagivmalihi.github.io/multiplication-game/
+**Live URL**: https://numeria.magicvessel.com/
 **Last Updated**: June 2026
 
 ### What's Implemented
@@ -442,7 +442,7 @@ npm run report
 git add index.html
 git commit -m "Update game"
 git push origin main
-# Auto-deploys to https://sagivmalihi.github.io/multiplication-game/
+# Auto-deploys to https://numeria.magicvessel.com/
 ```
 
 ### Key CSS Variables

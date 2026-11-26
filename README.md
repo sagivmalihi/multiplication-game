@@ -2,7 +2,7 @@
 
 A magical web-based multiplication practice game featuring Arielle (אריאל), designed for 7-year-olds learning multiplication tables. Built with HTML/CSS/JS and hosted on GitHub Pages.
 
-**Live Demo**: https://sagivmalihi.github.io/multiplication-game/
+**Live Demo**: https://numeria.magicvessel.com/
 
 ## Features
 
@@ -206,7 +206,7 @@ The game auto-deploys to GitHub Pages when you push to `main`:
 git add .
 git commit -m "Your changes"
 git push origin main
-# Auto-deploys to https://sagivmalihi.github.io/multiplication-game/
+# Auto-deploys to https://numeria.magicvessel.com/
 ```
 
 ## Technical Details
